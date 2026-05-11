@@ -1,0 +1,6 @@
+# Environments and cache
+.venv/
+__pycache__/
+
+# Model Checkpoints (kept out to prevent exceeding GitHub's file size limits)
+checkpoints/

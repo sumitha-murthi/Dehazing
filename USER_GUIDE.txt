@@ -1,0 +1,102 @@
+Image Dehazing - User Guide (Windows / PowerShell)
+
+Project Folder:
+  c:\Users\dhanu\Downloads\Dehazing
+
+--------------------------------------------------
+1) Prerequisites
+--------------------------------------------------
+- Python 3.10+ installed
+- pip available
+- Internet connection (first run downloads missing model checkpoint automatically)
+
+Check versions:
+  python --version
+  pip --version
+
+--------------------------------------------------
+2) Open Terminal In Project Folder
+--------------------------------------------------
+In PowerShell:
+  cd "c:\Users\dhanu\Downloads\Dehazing"
+
+--------------------------------------------------
+3) Create Virtual Environment
+--------------------------------------------------
+Create:
+  python -m venv .venv
+
+--------------------------------------------------
+4) Activate Virtual Environment
+--------------------------------------------------
+PowerShell:
+  .\.venv\Scripts\Activate.ps1
+
+When active, terminal should show (.venv) at the start.
+
+--------------------------------------------------
+5) Install Required Packages
+--------------------------------------------------
+Upgrade pip (recommended):
+  python -m pip install --upgrade pip
+
+Install dependencies:
+  pip install -r requirements.txt
+
+Note:
+- If PyTorch CUDA install is needed, use the official command from:
+  https://pytorch.org/get-started/locally/
+
+--------------------------------------------------
+6) Checkpoint Download Behavior (No .pth in ZIP needed)
+--------------------------------------------------
+- You do NOT need to include the large .pth file in your ZIP.
+- When script runs, if checkpoint is missing, it auto-downloads:
+  https://huggingface.co/depth-anything/Depth-Anything-V2-Large/resolve/main/depth_anything_v2_vitl.pth
+- Download location:
+  checkpoints\depth_anything_v2_vitl.pth
+- Next runs use local cached file (no re-download needed).
+
+--------------------------------------------------
+7) Run The Script
+--------------------------------------------------
+
+Command:
+  python "Image Dehazing.py"
+
+The script will ask:
+  Enter image path (or drag and drop image here):
+
+Provide a valid image file path or drag and drop image and press Enter.
+
+--------------------------------------------------
+8) Output Files
+--------------------------------------------------
+Generated in:
+  output\
+
+Files:
+- depth_raw.npy
+- depth_gray.png
+- depth_color.png
+- dehazed_output.png
+
+--------------------------------------------------
+9) Deactivate Environment (after work)
+--------------------------------------------------
+  deactivate
+
+--------------------------------------------------
+10) Common Issues
+--------------------------------------------------
+Issue: "Checkpoint download failed"
+Fix:
+- Check internet connection.
+- Open the Hugging Face link in browser once and retry.
+- If needed, manually place file at:
+  checkpoints\depth_anything_v2_vitl.pth
+
+Issue: "Image not found"
+Fix:
+- Enter full valid image path at prompt.
+- Drag-drop the image file into terminal and press Enter.

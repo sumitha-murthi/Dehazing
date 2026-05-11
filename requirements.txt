@@ -1,0 +1,7 @@
+numpy
+opencv-python
+matplotlib
+torch
+torchvision
+# Optional: only needed if you want GFLOPs profiling in the script
+thop
